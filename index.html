@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Coração de Flores</title>
+<style>
+body{
+  margin:0;
+  background:black;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  flex-direction:column;
+  color:white;
+  font-family:Arial, sans-serif;
+}
+
+h1{
+  position:absolute;
+  top:10%;
+  font-size:40px;
+  animation:pulse 2s infinite;
+}
+
+.flower{
+  position:absolute;
+  font-size:18px;
+  animation:float 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-10px);}
+}
+</style>
+</head>
+<body>
+
+<h1>Eu Te Amo ❤️</h1>
+
+<script>
+const heartPoints = [];
+const scale = 15;
+const offsetX = window.innerWidth / 2;
+const offsetY = window.innerHeight / 2 + 50;
+
+// Fórmula matemática do coração
+for(let t = 0; t < Math.PI * 2; t += 0.2){
+  let x = 16 * Math.pow(Math.sin(t),3);
+  let y = 13 * Math.cos(t) 
+          - 5 * Math.cos(2*t) 
+          - 2 * Math.cos(3*t) 
+          - Math.cos(4*t);
+  heartPoints.push({x, y});
+}
+
+heartPoints.forEach(point => {
+  const flower = document.createElement("div");
+  flower.className = "flower";
+  flower.innerHTML = "🌸";
+  flower.style.left = offsetX + point.x * scale + "px";
+  flower.style.top = offsetY - point.y * scale + "px";
+  document.body.appendChild(flower);
+});
+</script>
+
+</body>
+</html>
